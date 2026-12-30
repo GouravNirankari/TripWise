@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TripWise is your personal travel planner for weather, currency, itineraries and budgets.">
+  <title>TripWise — Smart Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#dashboard" aria-label="TripWise home"><span class="brand-mark">✦</span><span>tripwise<span class="brand-dot">.</span></span></a>
+      <form id="search-form" class="global-search" autocomplete="off">
+        <span class="search-symbol">⌕</span>
+        <input id="city-input" type="search" minlength="2" placeholder="Search any city in the world..." aria-label="Search destination">
+        <kbd>ENTER</kbd>
+        <button class="icon-button search-submit" type="submit" aria-label="Search">→</button>
+        <div id="search-results" class="search-results" hidden></div>
+      </form>
+      <div class="top-actions">
+        <button class="icon-button" id="refresh-button" title="Refresh destination data" aria-label="Refresh data">↻</button>
+        <button class="icon-button" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">☾</button>
+        <button class="icon-button mobile-settings-button" data-view="settings" title="App settings" aria-label="App settings">⚙</button>
+        <button class="avatar" id="top-saved-button" title="Saved trips">TW</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="nav-list" aria-label="Main navigation">
+          <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+          <button class="nav-item" data-view="search"><span>⌕</span> Explore destinations</button>
+          <button class="nav-item" data-view="saved"><span>▣</span> Saved trips <span id="saved-count" class="nav-count">0</span></button>
+          <button class="nav-item" data-view="compare"><span>⇄</span> Compare places</button>
+          <button class="nav-item" data-view="itinerary"><span>☷</span> Itinerary</button>
+        </nav>
+        <div class="sidebar-label sidebar-label-lower">YOUR COLLECTION</div>
+        <div id="favorite-list" class="favorite-list" role="group" aria-label="Favourite destinations"><p class="muted small">Your favourite places will appear here.</p></div>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon">✦</span><strong>Travel smarter</strong><p>Plan a trip, check the weather and keep your budget in one place.</p><button data-view="settings" class="text-button">App settings ↗</button></div>
+          <div class="sidebar-foot">Made for curious travellers <span>✈</span></div>
+        </div>
+      </aside>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <section id="dashboard-view" class="view active-view">
+          <div class="page-heading"><div><p class="eyebrow">YOUR TRAVEL OVERVIEW</p><h1>Plan your next <span class="accent-text">adventure.</span></h1><p class="page-subtitle">Everything you need for a better journey, all in one place.</p></div><div class="heading-actions"><span id="header-local-time" class="local-time">Select a destination</span><button class="button button-primary" id="save-trip-button">＋ Save this trip</button></div></div>
+          <div id="welcome-panel" class="welcome-panel"><div class="welcome-copy"><span class="eyebrow light-eyebrow">A WORLD OF POSSIBILITIES</span><h2>Where will your<br>curiosity take you?</h2><p>Search for a destination above to unlock local weather, travel details and your personal planning space.</p><button class="button button-light" data-view="search">Explore destinations <span>→</span></button></div><div class="welcome-art"><div class="sun-disc"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-plane">✈</div><div class="art-label">GO<br>EXPLORE</div></div></div>
+          <div id="destination-dashboard" hidden>
+            <div class="destination-banner"><div><p class="eyebrow light-eyebrow">CURRENT DESTINATION</p><h2 id="destination-title">—</h2><p id="destination-meta">—</p></div><div class="destination-banner-right"><div class="destination-time-label">LOCAL TIME</div><div id="destination-clock" class="destination-clock">--:--</div><div id="destination-timezone" class="destination-timezone">Timezone</div><button id="favorite-button" class="favorite-button" aria-label="Add destination to favourites" aria-pressed="false">♡</button></div></div>
+            <div class="section-heading"><div><p class="eyebrow">LIVE CONDITIONS</p><h2>Weather right now</h2></div><span class="live-pill"><i></i> LIVE DATA</span></div>
+            <div id="weather-loading" class="loading-card" hidden><span class="spinner"></span> Loading weather information...</div>
+            <div id="weather-error" class="inline-error" role="status" aria-live="polite" hidden></div>
+            <div id="weather-content" class="weather-layout" hidden>
+              <article class="weather-main-card"><div class="weather-main-top"><span id="weather-description">Current conditions</span><span id="weather-date"></span></div><div class="weather-main-center"><span id="weather-icon" class="weather-big-icon">☀</span><div><div class="temperature"><span id="current-temperature">--</span><sup>°C</sup></div><p id="feels-like" class="weather-muted">Feels like --°C</p></div></div><div class="weather-location-line">☼ <span id="weather-location">—</span></div></article>
+              <div class="weather-stats"><div class="stat-card"><span class="stat-icon">◉</span><span class="stat-label">Humidity</span><strong id="humidity-value">—</strong></div><div class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">Wind speed</span><strong id="wind-value">—</strong></div><div class="stat-card"><span class="stat-icon">☂</span><span class="stat-label">Rain chance</span><strong id="rain-value">—</strong></div><div class="stat-card"><span class="stat-icon">☀</span><span class="stat-label">Sunrise / Sunset</span><strong id="sun-value">—</strong></div></div>
+            </div>
+            <div class="section-heading forecast-heading"><div><p class="eyebrow">PLAN AHEAD</p><h2>7-day forecast</h2></div><span class="muted small">Daily outlook</span></div>
+            <div id="forecast-loading" class="loading-card" hidden><span class="spinner"></span> Loading forecast...</div><div id="forecast-grid" class="forecast-grid"></div>
+            <div class="two-column-section">
+              <section class="panel currency-panel"><div class="panel-heading"><div><p class="eyebrow">MONEY MATTERS</p><h2>Currency converter</h2></div><span class="panel-icon">⇄</span></div><form id="currency-form" class="currency-form"><label>Amount<input id="currency-amount" type="number" min="0.01" step="any" value="10000" required></label><div class="currency-pair"><label>From<select id="currency-from"><option value="INR">INR · Indian Rupee</option><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option><option value="JPY">JPY · Japanese Yen</option><option value="AUD">AUD · Australian Dollar</option><option value="CAD">CAD · Canadian Dollar</option><option value="SGD">SGD · Singapore Dollar</option><option value="CHF">CHF · Swiss Franc</option><option value="NZD">NZD · New Zealand Dollar</option></select></label><button type="button" id="swap-currencies" class="swap-button" aria-label="Swap currencies">⇄</button><label>To<select id="currency-to"><option value="EUR">EUR · Euro</option><option value="INR">INR · Indian Rupee</option><option value="USD">USD · US Dollar</option><option value="GBP">GBP · British Pound</option><option value="JPY">JPY · Japanese Yen</option><option value="AUD">AUD · Australian Dollar</option><option value="CAD">CAD · Canadian Dollar</option><option value="SGD">SGD · Singapore Dollar</option><option value="CHF">CHF · Swiss Franc</option><option value="NZD">NZD · New Zealand Dollar</option></select></label></div><button id="convert-button" class="button button-primary button-full" type="submit">Convert currency <span>→</span></button></form><div id="currency-result" class="currency-result" aria-live="polite"><span class="muted small">Enter an amount and convert to see the latest rate.</span></div></section>
+              <section class="panel budget-panel"><div class="panel-heading"><div><p class="eyebrow">KEEP IT ON TRACK</p><h2>Trip budget</h2></div><button id="edit-budget-button" class="text-button">Edit budget ↗</button></div><div class="budget-total-row"><div><span class="muted small">Total budget</span><strong id="budget-total">₹0</strong></div><span id="budget-percent" class="budget-percent">0% used</span></div><div class="progress-track"><div id="budget-progress" class="progress-fill" style="width:0%"></div></div><div class="budget-numbers"><div><span class="muted small">Spent</span><strong id="budget-spent">₹0</strong></div><div><span class="muted small">Remaining</span><strong id="budget-remaining">₹0</strong></div><div><span class="muted small">Daily average</span><strong id="budget-daily">₹0</strong></div></div><div id="budget-breakdown" class="budget-breakdown"><p class="muted small">Add activities with costs to see your spending breakdown.</p></div></section>
+            </div>
+            <section class="panel itinerary-preview"><div class="panel-heading"><div><p class="eyebrow">MAKE EVERY DAY COUNT</p><h2>Your itinerary</h2></div><button id="add-activity-button" class="button button-primary">＋ Add activity</button></div><div class="filter-row"><label class="filter-label">Date <input type="date" id="itinerary-date-filter"></label><label class="filter-label">Category <select id="itinerary-category-filter"><option value="all">All categories</option><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option></select></label><button id="clear-filters" class="text-button">Clear filters</button></div><div id="itinerary-list" class="itinerary-list"><div class="empty-state"><span>✈</span><strong>Your itinerary starts here</strong><p>Add your first activity to start planning.</p></div></div></section>
+            <div class="destination-facts" id="destination-facts"></div>
+          </div>
+        </section>
+
+        <section id="search-view" class="view"><div class="page-heading"><div><p class="eyebrow">FIND YOUR NEXT STOP</p><h1>Explore <span class="accent-text">the world.</span></h1><p class="page-subtitle">Search cities and discover the details that make a trip yours.</p></div></div><div class="explore-search panel"><form id="explore-search-form"><label for="explore-city-input">Where would you like to go?</label><div class="search-row"><input id="explore-city-input" type="search" placeholder="Try Tokyo, Paris, New York..." minlength="2"><button class="button button-primary" type="submit">Search destinations →</button></div></form><div id="explore-results" class="explore-results"><div class="empty-state"><span>⌕</span><strong>Somewhere new is waiting</strong><p>Search for a city to see matching destinations.</p></div></div></div></section>
+
+        <section id="saved-view" class="view"><div class="page-heading"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>Saved <span class="accent-text">trips.</span></h1><p class="page-subtitle">All your plans, ready whenever you are.</p></div><button class="button button-primary" id="new-trip-button">＋ New trip</button></div><div id="saved-trips-grid" class="saved-trips-grid"></div></section>
+
+        <section id="compare-view" class="view"><div class="page-heading"><div><p class="eyebrow">THE GREAT DESTINATION DEBATE</p><h1>Place vs. <span class="accent-text">place.</span></h1><p class="page-subtitle">Compare weather, local time and conditions before you decide.</p></div></div><div class="panel compare-panel"><form id="compare-form" class="compare-form"><label>First destination<input id="compare-city-one" placeholder="e.g. Paris" value="Paris" required></label><span class="versus">VS</span><label>Second destination<input id="compare-city-two" placeholder="e.g. London" value="London" required></label><button class="button button-primary" type="submit">Compare destinations →</button></form><div id="compare-status" class="muted small" aria-live="polite"></div><div id="comparison-results" class="comparison-results"></div></div></section>
+
+        <section id="itinerary-view" class="view"><div class="page-heading"><div><p class="eyebrow">THE DETAILS MAKE THE JOURNEY</p><h1>Trip <span class="accent-text">itinerary.</span></h1><p class="page-subtitle">Your schedule, organised by day and ready to go.</p></div><button class="button button-primary" id="itinerary-add-button">＋ Add activity</button></div><div class="panel"><div class="filter-row"><label class="filter-label">Date <input type="date" id="full-date-filter"></label><label class="filter-label">Category <select id="full-category-filter"><option value="all">All categories</option><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option></select></label><button id="export-trip-button" class="button button-outline">↓ Export trip</button><button id="print-trip-button" class="button button-outline">Print itinerary</button></div><div id="full-itinerary-list" class="itinerary-list"></div></div></section>
+
+        <section id="settings-view" class="view"><div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>App <span class="accent-text">settings.</span></h1><p class="page-subtitle">Manage your preferences and your locally saved information.</p></div></div><div class="panel settings-panel"><div class="settings-row"><div><strong>Appearance</strong><p class="muted small">Choose the look that feels right.</p></div><button id="settings-theme-toggle" class="button button-outline">Toggle light / dark mode</button></div><div class="settings-row"><div><strong>Favourite destinations</strong><p class="muted small">Your favourite cities are stored on this device.</p></div><button id="clear-favorites-button" class="button button-outline">Clear favourites</button></div><div class="settings-row"><div><strong>Local trip data</strong><p class="muted small">Trips, activities, budget and preferences are stored in this browser.</p></div><button id="clear-data-button" class="button button-danger">Clear all trip data</button></div><p class="settings-note">Weather data: Open-Meteo · Exchange rates: Frankfurter · No account or backend required.</p></div></section>
+        <footer class="main-footer"><span>✦ tripwise</span><span>Weather by Open-Meteo · Rates by Frankfurter</span><span>Made for the journey.</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden><section id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="modal-close" class="modal-close" aria-label="Close dialog">×</button><div id="modal-content"></div></section></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
