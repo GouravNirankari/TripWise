@@ -4,7 +4,7 @@ A responsive, interactive travel planning web application built with HTML, CSS, 
 
 ## Live Demo
 
-[Open TripWise](YOUR_DEPLOYED_WEBSITE_URL)
+[Open TripWise] https://gouravnirankari.github.io/TripWise/
 
 ## Features
 
@@ -95,7 +95,7 @@ No API keys are required for the APIs used in this project.
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
+   git clone https://github.com/GouravNirankari/TripWise
    ```
 
 2. Navigate to the project directory:
