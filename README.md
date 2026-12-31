@@ -2,6 +2,11 @@
 
 A responsive, interactive travel planning web application built with HTML, CSS, and Vanilla JavaScript. TripWise helps users explore destinations, check weather conditions, convert currencies, organize itineraries, and manage travel budgets in one place.
 
+## Problem Statement
+Planning a trip often involves using multiple platforms to research destinations, check weather conditions, convert currencies, organize activities, and track expenses. Managing all this information separately can make travel planning time-consuming and difficult.
+
+TripWise aims to simplify this process by bringing these essential tools together in a single web application, helping users explore destinations, organize itineraries, monitor budgets, and make informed travel decisions.
+
 ## Live Demo
 
 [Open TripWise] https://gouravnirankari.github.io/TripWise/
@@ -48,6 +53,28 @@ A responsive, interactive travel planning web application built with HTML, CSS, 
 - LocalStorage persistence.
 - Responsive mobile layout.
 - Loading, empty, validation, and error states.
+
+## Screenshots
+
+### Main Dashboard
+![TripWise Dashboard](screenshots/dashboard.png)
+
+### Weather Forecast
+![Weather Forecast](screenshots/weather.png)
+
+### Itinerary Management
+![Itinerary Management](screenshots/itinerary.png)
+
+### Budget Analytics
+![Budget Analytics](screenshots/budget.png)
+
+### Destination Comparison
+![Destination Comparison](screenshots/comparison.png)
+
+## Responsive Design
+TripWise is designed to work across desktop, tablet, and mobile devices.
+
+The application uses CSS media queries and flexible layouts to adapt its interface to different screen sizes, ensuring that users can access its travel planning features comfortably on smaller screens as well as larger displays.
 
 ## Technologies Used
 
