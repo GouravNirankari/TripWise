@@ -9,7 +9,7 @@ TripWise aims to simplify this process by bringing these essential tools togethe
 
 ## Live Demo
 
-[Open TripWise] https://gouravnirankari.github.io/TripWise/
+[Open TripWise](https://gouravnirankari.github.io/TripWise/)
 
 ## Features
 
